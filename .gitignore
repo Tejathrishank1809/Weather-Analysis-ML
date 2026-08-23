@@ -4,3 +4,4 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .streamlit/secrets.tomldata/weather_data.csv
+data/weather_data.csv
