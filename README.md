@@ -1,442 +1,192 @@
-\# 🌦️ Weather Intelligence ML
+# 🌦️ Weather Intelligence ML
 
+### Real-Time Weather Analytics & Machine Learning-Based Temperature Forecasting
 
+Weather Intelligence ML is a Python-based Data Science and Machine Learning application that combines real-time weather data, historical weather analysis, data visualization, and machine learning to analyze weather conditions and predict temperature.
 
-An end-to-end Data Science and Machine Learning application for real-time weather analytics and next-hour temperature forecasting using real-world weather API data.
+The project provides an interactive Streamlit dashboard where users can search for a city and explore weather information, historical temperature trends, and machine learning predictions.
 
+---
 
+## 🚀 Project Overview
 
-\---
+Weather conditions change continuously and can be difficult to analyze using raw weather data alone.
 
+This project addresses that problem by combining:
 
+- Real-time weather API data
+- Historical weather datasets
+- Data preprocessing
+- Exploratory Data Analysis
+- Data visualization
+- Machine Learning
+- Interactive Streamlit interface
 
-\## 📌 Project Overview
+The system uses weather features such as temperature, humidity, precipitation, pressure, wind speed, cloud cover, and visibility for analysis and prediction.
 
+---
 
+## 🎯 Objectives
 
-Weather conditions change continuously and contain temporal patterns that can be analyzed using Data Science and Machine Learning techniques.
+The main objectives of the project are:
 
+1. Collect weather information using a weather API.
+2. Process and clean weather datasets.
+3. Perform exploratory data analysis.
+4. Visualize historical weather patterns.
+5. Compare multiple machine learning models.
+6. Predict temperature using the best-performing model.
+7. Build an interactive web-based dashboard.
+8. Provide an easy-to-use interface for weather analysis.
 
+---
 
-This project collects real-world weather information through the Open-Meteo API, performs data preprocessing and exploratory analysis, engineers temporal and lag-based features, compares multiple regression algorithms, and deploys the selected model through an interactive Streamlit application.
+## ✨ Key Features
 
+### 🌍 Location Search
 
+Users can enter a city name and retrieve weather information for that location.
 
-The final system predicts the temperature for the next hour based on current and historical weather information.
+### 🌤️ Real-Time Weather Analysis
 
+The application displays current weather information including:
 
+- Temperature
+- Humidity
+- Wind speed
+- Atmospheric pressure
+- Cloud cover
+- Precipitation
+- Geographic coordinates
 
-\---
+### 📈 Historical Weather Analysis
 
+Historical weather data is processed and visualized to identify temperature patterns and changes over time.
 
+### 🤖 Machine Learning Prediction
 
-\## 🎯 Objectives
+The system uses machine learning models to predict the next-hour temperature.
 
+### 📊 Model Comparison
 
+Three regression models were evaluated:
 
-\- Collect real-world weather data through APIs.
+- Linear Regression
+- Gradient Boosting
+- Random Forest
 
-\- Perform weather data preprocessing and cleaning.
+### ⭐ Random Forest
 
-\- Analyze historical weather patterns.
+Random Forest achieved the best performance among the evaluated models and is used as the primary prediction model.
 
-\- Engineer temporal, lag and rolling features.
+### 🎨 Interactive Dashboard
 
-\- Compare multiple Machine Learning regression algorithms.
+The application is implemented using Streamlit with a weather-themed user interface.
 
-\- Select the best-performing model.
+---
 
-\- Predict next-hour temperature.
+# 🧠 Machine Learning
 
-\- Analyze feature importance.
+## Input Features
 
-\- Provide an interactive web dashboard using Streamlit.
+The model uses weather-related features including:
 
+- Temperature
+- Relative humidity
+- Precipitation
+- Surface pressure
+- Wind speed
+- Cloud cover
+- Visibility
 
+The target variable is the temperature for the prediction period.
 
-\---
+---
 
+## 🔬 Models Evaluated
 
+### 1. Linear Regression
 
-\## 🌐 Data Source
+A baseline regression model used to establish a simple relationship between weather features and temperature.
 
+### 2. Gradient Boosting
 
+An ensemble learning method that combines multiple weak prediction models to improve overall performance.
 
-The project uses the Open-Meteo Weather API.
+### 3. Random Forest
 
+An ensemble learning algorithm that combines multiple decision trees and was selected as the final prediction model based on evaluation performance.
 
+---
 
-No Kaggle dataset is required for the application.
+# 📊 Model Performance
 
+The models were evaluated using:
 
-
-The data pipeline is:
-
-
-
-Real Weather API → Data Processing → Feature Engineering → Machine Learning → Prediction
-
-
-
-\---
-
-
-
-\## 🧠 Machine Learning Models
-
-
-
-Three regression algorithms were evaluated:
-
-
-
-\### 1. Linear Regression
-
-
-
-Used as a baseline regression model.
-
-
-
-\### 2. Random Forest Regressor
-
-
-
-An ensemble learning algorithm that combines multiple decision trees.
-
-
-
-\### 3. Gradient Boosting Regressor
-
-
-
-An ensemble technique that sequentially improves prediction performance using decision trees.
-
-
-
-\---
-
-
-
-\## 🏆 Model Comparison
-
-
-
-The models were evaluated using the same chronological test dataset.
-
-
+- MAE — Mean Absolute Error
+- RMSE — Root Mean Squared Error
+- R² Score — Coefficient of Determination
 
 | Model | MAE | RMSE | R² |
-
 |---|---:|---:|---:|
+| **Random Forest** | **0.3529** | **0.5649** | **0.9726** |
+| Gradient Boosting | 0.3862 | 0.5915 | 0.9699 |
+| Linear Regression | 0.4141 | 0.6191 | 0.9671 |
 
-| Random Forest | 0.352906 | 0.564862 | 0.972584 |
+### 🏆 Best Model
 
-| Gradient Boosting | 0.386222 | 0.591548 | 0.969933 |
+**Random Forest**
 
-| Linear Regression | 0.414057 | 0.619116 | 0.967065 |
+- MAE: **0.3529**
+- RMSE: **0.5649**
+- R²: **0.9726**
 
+The Random Forest model achieved the lowest MAE and RMSE and the highest R² score among the evaluated models.
 
+---
 
-\### Selected Model
-
-
-
-\*\*Random Forest Regressor\*\*
-
-
-
-The Random Forest model achieved:
-
-
-
-\- MAE: 0.352906 °C
-
-\- RMSE: 0.564862 °C
-
-\- R²: 0.972584
-
-
-
-It was selected because it achieved the lowest MAE and RMSE and the highest R² among the evaluated models.
-
-
-
-\---
-
-
-
-\## ⚙️ Feature Engineering
-
-
-
-The project uses multiple types of features.
-
-
-
-\### Weather Features
-
-
-
-\- Temperature
-
-\- Humidity
-
-\- Precipitation
-
-\- Pressure
-
-\- Wind Speed
-
-\- Cloud Cover
-
-
-
-\### Temporal Features
-
-
-
-\- Year
-
-\- Month
-
-\- Day
-
-\- Hour
-
-\- Day of Week
-
-
-
-\### Cyclical Features
-
-
-
-\- Hour Sine
-
-\- Hour Cosine
-
-\- Month Sine
-
-\- Month Cosine
-
-
-
-\### Lag Features
-
-
-
-\- Temperature Lag 1
-
-\- Temperature Lag 3
-
-\- Temperature Lag 6
-
-\- Temperature Lag 24
-
-\- Humidity Lag 1
-
-\- Pressure Lag 1
-
-\- Wind Speed Lag 1
-
-
-
-\### Rolling Features
-
-
-
-\- Temperature Rolling Mean 3 Hours
-
-\- Temperature Rolling Mean 6 Hours
-
-\- Temperature Rolling Mean 24 Hours
-
-
-
-\### Target
-
-
-
-Next-hour temperature.
-
-
-
-\---
-
-
-
-\## 🔬 Evaluation
-
-
-
-The project uses:
-
-
-
-\### Mean Absolute Error (MAE)
-
-
-
-Measures the average absolute difference between actual and predicted values.
-
-
-
-\### Root Mean Squared Error (RMSE)
-
-
-
-Measures prediction error while giving greater importance to larger errors.
-
-
-
-\### R² Score
-
-
-
-Measures how well the model explains the variation in the target variable.
-
-
-
-Additional evaluation includes:
-
-
-
-\- Actual vs Predicted analysis
-
-\- Prediction error distribution
-
-\- Error over time
-
-\- Feature importance
-
-
-
-\---
-
-
-
-\## 🖥️ Application Features
-
-
-
-The Streamlit application provides:
-
-
-
-\- City search
-
-\- Real-time weather information
-
-\- Historical weather visualization
-
-\- Temperature analysis
-
-\- Weather statistics
-
-\- Next-hour temperature prediction
-
-\- Random Forest feature importance
-
-\- ML model comparison
-
-\- Model performance metrics
-
-\- Interactive weather dashboard
-
-
-
-\---
-
-
-
-\## 🏗️ System Architecture
-
-
+# 🏗️ System Architecture
 
 ```text
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │   Open-Meteo API    │
-
-&#x20;                   └──────────┬──────────┘
-
-&#x20;                              │
-
-&#x20;                              ▼
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │   Data Collection   │
-
-&#x20;                   └──────────┬──────────┘
-
-&#x20;                              │
-
-&#x20;                              ▼
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │ Data Preprocessing  │
-
-&#x20;                   └──────────┬──────────┘
-
-&#x20;                              │
-
-&#x20;                              ▼
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │ Feature Engineering │
-
-&#x20;                   └──────────┬──────────┘
-
-&#x20;                              │
-
-&#x20;                              ▼
-
-&#x20;                ┌────────────────────────────┐
-
-&#x20;                │     Model Comparison       │
-
-&#x20;                │                            │
-
-&#x20;                │ Linear Regression           │
-
-&#x20;                │ Random Forest               │
-
-&#x20;                │ Gradient Boosting           │
-
-&#x20;                └─────────────┬──────────────┘
-
-&#x20;                              │
-
-&#x20;                              ▼
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │  Random Forest ML   │
-
-&#x20;                   └──────────┬──────────┘
-
-&#x20;                              │
-
-&#x20;                              ▼
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │ Temperature Forecast│
-
-&#x20;                   └──────────┬──────────┘
-
-&#x20;                              │
-
-&#x20;                              ▼
-
-&#x20;                   ┌─────────────────────┐
-
-&#x20;                   │ Streamlit Dashboard │
-
-&#x20;                   └─────────────────────┘
-
+                 ┌──────────────────────┐
+                 │      User Input      │
+                 │     City / Location  │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │   Weather API Layer  │
+                 │     Open-Meteo API   │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │ Data Processing      │
+                 │ Cleaning & Transform │
+                 └──────────┬───────────┘
+                            │
+                ┌───────────┴───────────┐
+                ▼                       ▼
+       ┌─────────────────┐     ┌──────────────────┐
+       │ Historical Data │     │ Current Weather  │
+       │    Analysis     │     │     Analysis     │
+       └────────┬────────┘     └────────┬─────────┘
+                │                       │
+                └───────────┬───────────┘
+                            ▼
+                 ┌──────────────────────┐
+                 │ Machine Learning     │
+                 │ Random Forest Model  │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │ Temperature          │
+                 │ Prediction           │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │ Streamlit Dashboard  │
+                 │ Visualization & UI   │
+                 └──────────────────────┘
